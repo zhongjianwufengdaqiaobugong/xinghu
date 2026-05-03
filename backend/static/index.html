@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>码上就好 - 个人技术作品展示</title>
+  <meta name="description" content="码上就好，个人技术学习与作品展示。记录开发过程中的技术实践。">
+  <meta property="og:title" content="码上就好 - 个人技术作品展示">
+  <meta property="og:description" content="个人技术学习与作品展示">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <a href="/" class="brand">码上就好</a>
+  <div class="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </div>
+  <nav class="nav-links">
+    <a href="/">首页</a>
+    <a href="#projects">作品</a>
+    <a href="#techstack">技术栈</a>
+    <a href="#about">关于</a>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div>
+    <h1>码上就好</h1>
+    <p>一个热衷于用代码解决实际问题的开发者。这里记录我的技术学习和实践成果，欢迎交流。</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">查看作品</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section class="section" id="projects" style="background:var(--bg-light)">
+  <div class="container">
+    <h2 class="section-title" data-animate>技术作品</h2>
+    <p class="section-subtitle" data-animate>个人学习实践项目</p>
+    <div class="product-grid">
+      <!-- 掌上盘点（暂时隐藏，以后恢复） -->
+      <!-- 掌上考场 -->
+      <a href="/products/zskc" class="product-card" data-animate>
+        <div class="card-icon">&#128221;</div>
+        <h3>掌上考场</h3>
+        <p>一个轻量级在线考试练手项目，实践了 Node.js SSR、JSON 文件存储、多租户进程隔离、切屏检测等技术。</p>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">零数据库</span>
+        </div>
+        <span class="card-link">查看详情 &rarr;</span>
+      </a>
+      <!-- 政声通 -->
+      <a href="/products/zst" class="product-card" data-animate>
+        <div class="card-icon">&#127963;</div>
+        <h3>政声通</h3>
+        <p>一个政务服务满意度评议练手项目，实践了匿名评议码机制、多部门多科室评分、数据可视化等技术。</p>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">匿名评议</span>
+        </div>
+        <span class="card-link">查看详情 &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tech Stack ===== -->
+<section class="section" id="techstack">
+  <div class="container">
+    <h2 class="section-title" data-animate>技术栈</h2>
+    <p class="section-subtitle" data-animate>这些项目中用到的技术</p>
+    <div class="feature-grid">
+      <div class="feature-card" data-animate>
+        <div class="feat-icon">&#128295;</div>
+        <h3>后端</h3>
+        <p>Python / FastAPI / SQLAlchemy / MySQL，Node.js / Express，RESTful API，JWT 认证，多租户数据隔离。</p>
+      </div>
+      <div class="feature-card" data-animate>
+        <div class="feat-icon">&#128241;</div>
+        <h3>前端</h3>
+        <p>Vue 3 / Vant UI / Element Plus，响应式布局，移动端适配，PWA 离线体验。</p>
+      </div>
+      <div class="feature-card" data-animate>
+        <div class="feat-icon">&#9889;</div>
+        <h3>工程化</h3>
+        <p>Nginx 反向代理，Vite 构建，多环境部署，静态资源优化。</p>
+      </div>
+      <div class="feature-card" data-animate>
+        <div class="feat-icon">&#129302;</div>
+        <h3>AI 集成</h3>
+        <p>大模型 API 对接，SSE 流式响应，知识库检索增强（RAG），Markdown 实时渲染。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <h2 class="section-title" data-animate>关于本站</h2>
+    <p class="section-subtitle" data-animate>码上就好，一切从简</p>
+    <p class="about-text" data-animate>
+      本站是个人技术学习与作品展示网站，不从事任何经营性活动，不提供商业服务。我喜欢通过实际项目来学习新技术，这里展示的都是我在学习过程中开发的练手作品。演示系统中的数据不保证持久保存，请勿存储重要信息。如果你对某个项目的技术实现感兴趣，欢迎通过 AI 助手交流。
+    </p>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">码上就好</div>
+      <p>个人技术学习与作品展示</p>
+    </div>
+    <div class="footer-links">
+      <h4>作品</h4>
+      <a href="/products/zskc">掌上考场</a>
+      <a href="/products/zst">政声通</a>
+    </div>
+    <div class="footer-links">
+      <h4>链接</h4>
+      <a href="#projects">作品列表</a>
+      <a href="#about">关于本站</a>
+      <a href="/privacy">隐私政策</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 码上就好 版权所有 &nbsp;|&nbsp; 个人技术作品展示，不提供商业服务，数据不保证持久保存
+    &nbsp;|&nbsp; <a href="/privacy" style="color:var(--footer-text)">隐私政策</a>
+    &nbsp;|&nbsp; <a href="https://beian.miit.gov.cn/" target="_blank" style="color:var(--footer-text)">鲁ICP备2026014219号</a>
+  </div>
+</footer>
+
+<!-- ===== Chat Bubble ===== -->
+<button class="chat-fab" aria-label="AI助手" title="技术交流？问AI助手">&#128172;</button>
+<div class="chat-window">
+  <button class="chat-close">&times;</button>
+  <iframe title="AI 助手"></iframe>
+</div>
+
+<script src="/static/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掌上盘点 - 技术作品详情 | 码上就好</title>
+  <meta name="description" content="掌上盘点是一个基于二维码的固定资产管理练手项目，实践了前后端分离、多租户架构等技术。">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header scrolled">
+  <a href="/" class="brand">码上就好</a>
+  <div class="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </div>
+  <nav class="nav-links">
+    <a href="/">首页</a>
+    <a href="/#projects">全部作品</a>
+    <a href="#features">功能实现</a>
+    <a href="#arch">技术架构</a>
+  </nav>
+</header>
+
+<!-- ===== Product Hero ===== -->
+<section class="product-hero">
+  <div>
+    <h1>&#128203; 掌上盘点</h1>
+    <p>个人练手项目：一个基于二维码的固定资产管理工具，实践了前后端分离、多租户数据隔离、二维码生成与扫描、AI 助手集成等技术。</p>
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">查看功能</a>
+      <a href="/" class="btn btn-outline">返回首页</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== What It Does ===== -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="container">
+    <h2 class="section-title" data-animate>项目简介</h2>
+    <p class="section-subtitle" data-animate>这个项目尝试解决的问题</p>
+    <div class="pain-grid">
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128196;</div>
+        <div>
+          <div class="pain-before">纸质台账容易丢失、难以更新</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 电子档案，永久保存，随时查阅</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128270;</div>
+        <div>
+          <div class="pain-before">人工盘点效率低、容易遗漏</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 手机扫码盘点，进度实时可见</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128202;</div>
+        <div>
+          <div class="pain-before">资产信息分散，无法统一查看</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 统一管理，扫码即查</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#10060;</div>
+        <div>
+          <div class="pain-before">无法追踪资产从购入到报废的生命周期</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 全生命周期可追溯，处置有据可查</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <h2 class="section-title" data-animate>功能实现</h2>
+    <p class="section-subtitle" data-animate>项目中实现的主要功能模块</p>
+    <div class="core-grid">
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128247;</div>
+        <h3>拍照建档</h3>
+        <p>调用手机摄像头拍照，选择类别和名称，提交后由管理员审核，自动生成唯一编号和二维码。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128278;</div>
+        <h3>二维码生成与打印</h3>
+        <p>使用 qrcode 库生成二维码图片，支持批量导出 PDF 打印。扫码可查看资产详情。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128269;</div>
+        <h3>扫码盘点</h3>
+        <p>基于 jsQR 实现浏览器端二维码扫描，无需安装 APP。盘点进度按房间实时统计。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128101;</div>
+        <h3>双人校验</h3>
+        <p>可选的复核流程，一人操作一人复核，通过状态机管理审核流转。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128465;</div>
+        <h3>资产处置</h3>
+        <p>软删除设计（is_active 标记），处置记录永久保留。已贴二维码不会因处置而失效。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128202;</div>
+        <h3>Excel 导出</h3>
+        <p>使用 openpyxl 生成多 sheet 工作簿，按房间分页，嵌入二维码图片到单元格。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Architecture ===== -->
+<section class="section" id="arch" style="background:var(--bg-light)">
+  <div class="container">
+    <h2 class="section-title" data-animate>技术架构</h2>
+    <p class="section-subtitle" data-animate>前后端分离 + 多租户数据隔离</p>
+    <div class="arch-columns" data-animate>
+      <div class="arch-col">
+        <h3>&#128187; 后端技术</h3>
+        <ul>
+          <li>Python 3 + FastAPI 框架</li>
+          <li>SQLAlchemy ORM + MySQL</li>
+          <li>多租户：每个账户独立数据库</li>
+          <li>JWT 令牌认证</li>
+          <li>SSE 流式响应（AI 助手）</li>
+          <li>知识库 RAG 检索增强</li>
+          <li>qrcode + openpyxl 生成二维码和报表</li>
+        </ul>
+      </div>
+      <div class="arch-col">
+        <h3>&#128241; 前端技术</h3>
+        <ul>
+          <li>Vue 3 + Composition API</li>
+          <li>管理端：Element Plus</li>
+          <li>移动端：Vant 4</li>
+          <li>jsQR 浏览器端扫码</li>
+          <li>Vite 构建 + Nginx 部署</li>
+          <li>响应式布局 + Flexbox</li>
+          <li>官网：原生 HTML/CSS/JS（零框架）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">码上就好</div>
+      <p>个人技术学习与作品展示</p>
+    </div>
+    <div class="footer-links">
+      <h4>作品</h4>
+      <a href="/products/zskc">掌上考场</a>
+      <a href="/products/zst">政声通</a>
+    </div>
+    <div class="footer-links">
+      <h4>链接</h4>
+      <a href="/#projects">作品列表</a>
+      <a href="/#about">关于本站</a>
+      <a href="/privacy">隐私政策</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 码上就好 版权所有 &nbsp;|&nbsp; 个人技术学习与作品展示，不从事经营性活动
+    &nbsp;|&nbsp; <a href="/privacy" style="color:var(--footer-text)">隐私政策</a>
+    &nbsp;|&nbsp; <a href="https://beian.miit.gov.cn/" target="_blank" style="color:var(--footer-text)">ICP备案号待申请</a>
+  </div>
+</footer>
+
+<!-- ===== Chat Bubble ===== -->
+<button class="chat-fab" aria-label="AI助手" title="技术交流？问AI助手">&#128172;</button>
+<div class="chat-window">
+  <button class="chat-close">&times;</button>
+  <iframe title="AI 助手"></iframe>
+</div>
+
+<script src="/static/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掌上考场 - 技术作品详情 | 码上就好</title>
+  <meta name="description" content="掌上考场是一个轻量级在线考试练手项目，实践了 Node.js SSR、JSON 文件存储、多租户进程隔离等技术。">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header scrolled">
+  <a href="/" class="brand">码上就好</a>
+  <div class="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </div>
+  <nav class="nav-links">
+    <a href="/">首页</a>
+    <a href="/#projects">全部作品</a>
+    <a href="#features">功能实现</a>
+    <a href="#arch">技术架构</a>
+  </nav>
+</header>
+
+<!-- ===== Product Hero ===== -->
+<section class="product-hero">
+  <div>
+    <h1>&#128221; 掌上考场</h1>
+    <p>个人练手项目：一个轻量级在线考试系统，实践了 Node.js 服务端渲染、JSON 文件存储（零数据库）、多租户进程隔离、切屏检测防作弊、操作审计日志等技术。</p>
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">查看功能</a>
+      <a href="/" class="btn btn-outline">返回首页</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== What It Does ===== -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="container">
+    <h2 class="section-title" data-animate>项目简介</h2>
+    <p class="section-subtitle" data-animate>这个项目尝试解决的问题</p>
+    <div class="pain-grid">
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128196;</div>
+        <div>
+          <div class="pain-before">纸质出卷、人工阅卷耗时耗力</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 在线组卷 + 自动评分，即时出成绩</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128241;</div>
+        <div>
+          <div class="pain-before">员工需要安装专门的考试 APP</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 手机浏览器扫码即考，无需安装</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128295;</div>
+        <div>
+          <div class="pain-before">部署复杂，需要数据库和构建工具</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 零数据库、零构建，一行命令启动</div>
+        </div>
+      </div>
+      <div class="pain-card" data-animate>
+        <div class="pain-icon">&#128274;</div>
+        <div>
+          <div class="pain-before">无法检测考生是否切屏查答案</div>
+          <div class="pain-after"><span class="pain-arrow">&rarr;</span> 切屏自动记录，成绩表标红提示</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <h2 class="section-title" data-animate>功能实现</h2>
+    <p class="section-subtitle" data-animate>项目中实现的主要功能模块</p>
+    <div class="core-grid">
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128221;</div>
+        <h3>智能组卷</h3>
+        <p>从题库按重要性筛选题目，支持单选/多选混合组卷，系统自动计算总分和每题分值。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128241;</div>
+        <h3>手机扫码答题</h3>
+        <p>iOS 风格移动端 UI，输入姓名即可答题。一题一页，支持跳题，提交后即时出分和错题解析。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128274;</div>
+        <h3>切屏检测防作弊</h3>
+        <p>基于 visibilitychange API，考生切换标签页或最小化时自动记录次数，成绩表中标红显示。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128218;</div>
+        <h3>错题本分析</h3>
+        <p>自动统计所有题目出错率，按错误率排序展示。支持"按错题优先"组卷，针对性复习。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128202;</div>
+        <h3>Excel 导出</h3>
+        <p>使用 exceljs 导出成绩表和题库，成绩表包含切屏次数列，管理员可离线分析。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128209;</div>
+        <h3>操作审计日志</h3>
+        <p>零依赖审计系统，记录所有关键操作（登录/组卷/提交/导出），按月自动轮转，含来源 IP。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Architecture ===== -->
+<section class="section" id="arch" style="background:var(--bg-light)">
+  <div class="container">
+    <h2 class="section-title" data-animate>技术架构</h2>
+    <p class="section-subtitle" data-animate>单文件部署 + 多租户进程隔离</p>
+    <div class="arch-columns" data-animate>
+      <div class="arch-col">
+        <h3>&#128187; 后端技术</h3>
+        <ul>
+          <li>Node.js + Express 框架</li>
+          <li>服务端渲染（SSR），零构建步骤</li>
+          <li>JSON 文件存储，无需数据库</li>
+          <li>多租户：独立进程 + 环境变量隔离</li>
+          <li>PM2 进程管理（崩溃自动重启）</li>
+          <li>操作审计日志（fs.appendFileSync）</li>
+          <li>qrcode + exceljs 生成二维码和报表</li>
+        </ul>
+      </div>
+      <div class="arch-col">
+        <h3>&#128241; 前端技术</h3>
+        <ul>
+          <li>原生 HTML/CSS/JavaScript（零框架）</li>
+          <li>iOS 风格 UI 设计</li>
+          <li>移动端自适应布局</li>
+          <li>visibilitychange API（切屏检测）</li>
+          <li>Nginx 反向代理 + SSL 终止</li>
+          <li>Let's Encrypt 自动续期证书</li>
+          <li>跨平台：Linux / Windows 均可运行</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Design Highlights ===== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title" data-animate>设计亮点</h2>
+    <p class="section-subtitle" data-animate>这个项目中一些有意思的技术决策</p>
+    <div class="core-grid">
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128230;</div>
+        <h3>为什么不用数据库？</h3>
+        <p>JSON 文件存储让部署极简——不需要安装 MySQL，备份就是复制文件，迁移就是拷贝目录。对于培训考试的数据量完全够用。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128196;</div>
+        <h3>为什么单文件 2600 行？</h3>
+        <p>刻意的设计选择：全局搜索定位快，新人 5 分钟理解结构，不存在循环依赖问题。代码内部按功能模块清晰划分。</p>
+      </div>
+      <div class="core-card" data-animate>
+        <div class="core-icon">&#128736;</div>
+        <h3>为什么每个租户一个进程？</h3>
+        <p>故障隔离（一个崩溃不影响其他）、数据物理隔离（不存在跨租户泄露）、可独立部署不同版本。代价仅约 90MB 内存/实例。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">码上就好</div>
+      <p>个人技术学习与作品展示</p>
+    </div>
+    <div class="footer-links">
+      <h4>作品</h4>
+      <a href="/products/zskc">掌上考场</a>
+      <a href="/products/zst">政声通</a>
+    </div>
+    <div class="footer-links">
+      <h4>链接</h4>
+      <a href="/#projects">作品列表</a>
+      <a href="/#about">关于本站</a>
+      <a href="/privacy">隐私政策</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 码上就好 版权所有 &nbsp;|&nbsp; 个人技术学习与作品展示，不从事经营性活动
+    &nbsp;|&nbsp; <a href="/privacy" style="color:var(--footer-text)">隐私政策</a>
+    &nbsp;|&nbsp; <a href="https://beian.miit.gov.cn/" target="_blank" style="color:var(--footer-text)">ICP备案号待申请</a>
+  </div>
+</footer>
+
+<!-- ===== Chat Bubble ===== -->
+<button class="chat-fab" aria-label="AI助手" title="技术交流？问AI助手">&#128172;</button>
+<div class="chat-window">
+  <button class="chat-close">&times;</button>
+  <iframe title="AI 助手"></iframe>
+</div>
+
+<script src="/static/js/site.js"></script>
+</body>
+</html>
